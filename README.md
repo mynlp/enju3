@@ -272,8 +272,8 @@ If you use Enju 3, please cite it (also in [CITATION.cff](CITATION.cff)):
 }
 ```
 
-For the grammar and the parsing models, please also cite the Enju 2 papers
-(see [docs/usage.md](docs/usage.md#references)), for example:
+For the grammar and the parsing models, see the related papers on Enju 2
+(listed in [docs/usage.md](docs/usage.md#references)), for example:
 
 - Yusuke Miyao and Jun'ichi Tsujii. 2008. Feature Forest Models for
   Probabilistic HPSG Parsing. Computational Linguistics. 34(1). pp. 35-80.
