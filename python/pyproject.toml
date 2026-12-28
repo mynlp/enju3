@@ -1,0 +1,53 @@
+[project]
+name = "enju"
+version = "3.0.0"
+description = "The Enju HPSG parser: text parsing pipeline, supertagger and disambiguation model"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [{ name = "Yusuke Miyao" }]
+dependencies = [
+    "torch>=2.5",
+    "numpy",
+    "transformers>=4.56",
+    "nltk>=3.9",
+    "enju-parser",
+]
+
+# PyTorch builds for other CUDA versions or the CPU only (on Linux), chosen by
+# an extra (uv sync --extra cu126); without one, that of PyPI (CUDA 13 on
+# Linux, which needs a recent driver).
+
+[project.urls]
+Repository = "https://github.com/mynlp/enju3"
+Documentation = "https://github.com/mynlp/enju3#documentation"
+
+[project.optional-dependencies]
+cu126 = ["torch>=2.5"]
+cpu = ["torch>=2.5"]
+
+[tool.uv]
+conflicts = [[{ extra = "cu126" }, { extra = "cpu" }]]
+
+[tool.uv.sources]
+enju-parser = { path = "../crates/enju-py" }
+torch = [
+    { index = "pytorch-cu126", extra = "cu126", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[project.scripts]
+enju = "enju.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

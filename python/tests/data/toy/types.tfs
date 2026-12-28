@@ -1,0 +1,24 @@
+% A small grammar for the tests of enju.core, unlike the Enju grammar:
+% categories, valence lists and a predicate with its arguments.
+
+cat <- [bot].
+n <- [cat].
+v <- [cat].
+det <- [cat].
+adj <- [cat].
+p <- [cat].
+
+sem <- [bot] + [PRED\string, IDX\integer, ARG1\bot, ARG2\bot].
+
+dtrs <- [bot] + [HD\sign, NH\sign].
+
+sign <- [bot] + [
+    CAT\cat,
+    SUBJ\list(sign),
+    COMPS\list(sign),
+    SPR\list(sign),
+    MOD\list(sign),
+    SEM\sem,
+    ORTH\string,
+    DTRS\dtrs
+].

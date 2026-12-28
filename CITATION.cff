@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use Enju 3, please cite it as below."
+title: "Enju 3: A reimplementation of the Enju HPSG parser"
+type: software
+authors:
+  - family-names: Miyao
+    given-names: Yusuke
+repository-code: "https://github.com/mynlp/enju3"
+url: "https://github.com/mynlp/enju3"
+license: Apache-2.0
+version: "3.0.0"
+preferred-citation:
+  type: software
+  title: "Enju 3: A reimplementation of the Enju HPSG parser"
+  authors:
+    - family-names: Miyao
+      given-names: Yusuke
+  year: 2026
+  url: "https://github.com/mynlp/enju3"
+references:
+  - type: article
+    title: "Feature Forest Models for Probabilistic HPSG Parsing"
+    authors:
+      - family-names: Miyao
+        given-names: Yusuke
+      - family-names: Tsujii
+        given-names: "Jun'ichi"
+    journal: "Computational Linguistics"
+    volume: 34
+    issue: 1
+    start: 35
+    end: 80
+    year: 2008

@@ -1,0 +1,20 @@
+[project]
+name = "enju-parser"
+version = "3.0.0"
+description = "Python bindings of the Enju parser (Rust)"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [{ name = "Yusuke Miyao" }]
+dependencies = ["lemminflect>=0.2.3"]
+
+[project.urls]
+Repository = "https://github.com/mynlp/enju3"
+Documentation = "https://github.com/mynlp/enju3#documentation"
+
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+python-source = "python"
+module-name = "enju_parser._enju_parser"

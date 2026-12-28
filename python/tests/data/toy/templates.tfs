@@ -1,0 +1,12 @@
+"NP" := sign & CAT\n & SUBJ\[] & COMPS\[] & SPR\[] & MOD\[].
+"N" := sign & CAT\n & SUBJ\[] & COMPS\[] & SPR\[sign & CAT\det] & MOD\[].
+"D" := sign & CAT\det & SUBJ\[] & COMPS\[] & SPR\[] & MOD\[].
+"A" := sign & CAT\adj & SUBJ\[] & COMPS\[] & SPR\[] & MOD\[sign & CAT\n & SEM\$X] & SEM\ARG1\$X.
+"V_intrans" := sign & CAT\v & SUBJ\[sign & CAT\n & SPR\[] & SEM\$X] & COMPS\[] & SPR\[] & MOD\[]
+    & SEM\ARG1\$X.
+"V_trans" := sign & CAT\v & SUBJ\[sign & CAT\n & SPR\[] & SEM\$X]
+    & COMPS\[sign & CAT\n & SPR\[] & SEM\$Y] & SPR\[] & MOD\[] & SEM\(ARG1\$X & ARG2\$Y).
+"P_n" := sign & CAT\p & SUBJ\[] & COMPS\[sign & CAT\n & SPR\[] & SEM\$Y] & SPR\[]
+    & MOD\[sign & CAT\n & SPR\[] & SEM\$X] & SEM\(ARG1\$X & ARG2\$Y).
+"P_v" := sign & CAT\p & SUBJ\[] & COMPS\[sign & CAT\n & SPR\[] & SEM\$Y] & SPR\[]
+    & MOD\[sign & CAT\v & COMPS\[] & SEM\$X] & SEM\(ARG1\$X & ARG2\$Y).

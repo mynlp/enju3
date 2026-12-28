@@ -1,0 +1,9 @@
+/target
+# the models downloaded as in the README
+/models
+__pycache__/
+*.pyc
+.venv/
+*.so
+# the expected stand-off output of the tests, not a shared library
+!grammars/english/testdata/*.so

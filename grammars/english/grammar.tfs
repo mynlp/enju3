@@ -1,0 +1,322 @@
+% ID schemas, principles and the root condition of the English grammar
+% (see docs/grammar-format.md).  This file is the hand-maintained source.
+%   - values with at most one element (SUBJ, SPEC, MOD, SLASH, REL, F_REL)
+%     are optional values (none / some & ELEM\X) and SPR has its own types;
+%     the control principle is implied by the types;
+%   - there are no principles or features used only by the probabilistic
+%     model (adjacency, commas);
+%   - the semantic principles share HOOK, XARG and LEX_SPEC; the phrasal
+%     RELS list is not built (relations are read from the words).
+% While parsing, CONT, PHON, DTRS and LEX_SPEC are restricted away, so the
+% semantic principles and phonology apply only when building semantics.
+
+% ---------------------------------------------------------------------------
+% Principles
+
+% [Head, Mother]
+@head_feature_principle := [SYNSEM\LOCAL\CAT\HEAD\$H, SYNSEM\LOCAL\CAT\HEAD\$H].
+
+% [Head, NonHead, Mother]
+@semantic_binary_principle :=
+    [ SYNSEM\LOCAL\CONT\(HOOK\$Hook & XARG\$XArg) & LEX_SPEC\$Lex,
+      _,
+      SYNSEM\LOCAL\CONT\(HOOK\$Hook & XARG\$XArg) & LEX_SPEC\$Lex ].
+@semantic_coordination_principle :=
+    [ SYNSEM\LOCAL\CONT\XARG\$XArg & LEX_SPEC\$Lex,
+      SYNSEM\LOCAL\CONT\HOOK\$Hook,
+      SYNSEM\LOCAL\CONT\(HOOK\$Hook & XARG\$XArg) & LEX_SPEC\$Lex ].
+
+% [Daughter, Mother]
+@semantic_unary_principle :=
+    [ SYNSEM\LOCAL\CONT\(HOOK\$Hook & XARG\$XArg) & LEX_SPEC\$Lex,
+      SYNSEM\LOCAL\CONT\(HOOK\$Hook & XARG\$XArg) & LEX_SPEC\$Lex ].
+@semantic_nonheaded_principle := [LEX_SPEC\$Lex, LEX_SPEC\$Lex].
+
+% Nonlocal values: [Left, Right, Mother]; at most one daughter has a value.
+@union := [none, none, none] ; [none, $S & some, $S] ; [$S & some, none, $S].
+
+% Binding of SLASH by TO_BIND\SLASH of a daughter:
+% [DaughterToBind, DaughtersSlash, MotherToBind, MotherSlash]
+@slash_bind :=
+    [none, $S, none, $S] ;
+    [$T & some, none, $T, none] ;
+    [$T & some, $T, none, none].
+
+% Binding of REL by TO_BIND\REL of a daughter (the be of a cleft sentence,
+% binding its cleft clause; modifiers pass TO_BIND\REL from the head):
+% [DaughterToBind, DaughtersRel, MotherToBind, MotherRel]
+@rel_bind :=
+    [none, $R, none, $R] ;
+    [$T & some, none, $T, none] ;
+    [$T & some, $T, none, none].
+
+% Only one of SLASH, REL and F_REL may have a value: [Slash, Rel, FRel]
+@nonlocal_feature_constraint :=
+    [none, none, none] ; [some, none, none] ; [none, some, none] ; [none, none, some].
+
+@no_to_bind := TO_BIND\(QUE\[] & REL\none & SLASH\none & F_REL\none).
+
+% ---------------------------------------------------------------------------
+% Binary schemas
+
+binary_rule(subj_head_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\($Subj
+        & NONLOCAL\(INHER\(QUE\$LQue & REL\$LRel & SLASH\($LSlash & none) & F_REL\$LFRel) & @no_to_bind)),
+    $Right = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\(some & ELEM\$Subj) & COMPS\($Comps & []) & SPR\($Spr & spr_saturated)
+                       & SPEC\$Spec & CONJ\($Conj & []))
+        & NONLOCAL\(INHER\(QUE\$RQue & REL\($RRel & none) & SLASH\$RSlash & F_REL\($RFRel & none)) & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\none & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel) & @no_to_bind))
+      & DTRS\(HEAD_DTR\$Right & NONHEAD_DTR\$Left),
+    [$Right, $Mother] = @head_feature_principle,
+    append($LQue, $RQue, $Que),
+    [$LSlash, $RSlash, $Slash] = @union,
+    [$LRel, $RRel, $Rel] = @union,
+    [$LFRel, $RFRel, $FRel] = @union,
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Right, $Left, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(head_comp_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\[$Comp | $Comps] & SPR\$Spr & SPEC\$Spec & CONJ\($Conj & []))
+        & NONLOCAL\(INHER\(QUE\$LQue & REL\($LRel & none) & SLASH\$LSlash & F_REL\($LFRel & none))
+                    & TO_BIND\(QUE\[] & REL\$LToBindRel & SLASH\$LToBind & F_REL\none))),
+    $Right = SYNSEM\($Comp
+        & NONLOCAL\(INHER\(QUE\$RQue & REL\$RRel & SLASH\$RSlash & F_REL\$RFRel) & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\$ToBindRel & SLASH\$ToBind & F_REL\none)))
+      & DTRS\(HEAD_DTR\$Left & NONHEAD_DTR\$Right),
+    [$Left, $Mother] = @head_feature_principle,
+    append($LQue, $RQue, $Que),
+    [$LSlash, $RSlash, $Slash1] = @union,
+    [$LToBind, $Slash1, $ToBind, $Slash] = @slash_bind,
+    [$LRel, $RRel, $Rel1] = @union,
+    [$LToBindRel, $Rel1, $ToBindRel, $Rel] = @rel_bind,
+    [$LFRel, $RFRel, $FRel] = @union,
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Left, $Right, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(spec_head_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\($Spr
+        & LOCAL\CAT\VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\(some & ELEM\$RightSynsem) & CONJ\[])
+        & NONLOCAL\(INHER\(QUE\$LQue & REL\$LRel & SLASH\($LSlash & none) & F_REL\$LFRel) & @no_to_bind)),
+    $Right = SYNSEM\($RightSynsem
+        & LOCAL\CAT\VAL\(SUBJ\($Subj & none) & COMPS\($Comps & []) & SPR\(spr_unsaturated & SPR_SYNSEM\$Spr)
+                         & SPEC\($Spec & none) & CONJ\($Conj & []))
+        & NONLOCAL\(INHER\(QUE\$RQue & REL\$RRel & SLASH\$RSlash & F_REL\$RFRel) & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\spr_exp & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel) & @no_to_bind))
+      & DTRS\(HEAD_DTR\$Right & NONHEAD_DTR\$Left),
+    [$Right, $Mother] = @head_feature_principle,
+    append($LQue, $RQue, $Que),
+    [$LSlash, $RSlash, $Slash] = @union,
+    [$LRel, $RRel, $Rel] = @union,
+    [$LFRel, $RFRel, $FRel] = @union,
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Right, $Left, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(head_mod_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\(
+        LOCAL\($Mod & CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj))
+        & NONLOCAL\(INHER\(QUE\$LQue & REL\$LRel & SLASH\$LSlash & F_REL\$LFRel)
+                    & TO_BIND\(QUE\[] & REL\$ToBindRel & SLASH\$ToBind & F_REL\none))),
+    $Right = SYNSEM\(
+        LOCAL\CAT\(HEAD\(MOD\(some & ELEM\$Mod) & POSTHEAD\hpsg_plus)
+                   & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))
+        & NONLOCAL\(INHER\(QUE\$RQue & REL\$RRel & SLASH\$RSlash & F_REL\$RFRel) & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\$ToBindRel & SLASH\$ToBind & F_REL\none)))
+      & DTRS\(HEAD_DTR\$Left & NONHEAD_DTR\$Right),
+    [$Left, $Mother] = @head_feature_principle,
+    append($LQue, $RQue, $Que),
+    [$LSlash, $RSlash, $Slash] = @union,
+    [$LRel, $RRel, $Rel] = @union,
+    [$LFRel, $RFRel, $FRel] = @union,
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Left, $Right, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(mod_head_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\(
+        LOCAL\CAT\(HEAD\(MOD\(some & ELEM\$Mod) & POSTHEAD\hpsg_minus)
+                   & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))
+        & NONLOCAL\(INHER\(QUE\$LQue & REL\$LRel & SLASH\$LSlash & F_REL\$LFRel) & @no_to_bind)),
+    $Right = SYNSEM\(
+        LOCAL\($Mod & CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj))
+        & NONLOCAL\(INHER\(QUE\$RQue & REL\$RRel & SLASH\$RSlash & F_REL\$RFRel)
+                    & TO_BIND\(QUE\[] & REL\$ToBindRel & SLASH\$ToBind & F_REL\none))),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\$ToBindRel & SLASH\$ToBind & F_REL\none)))
+      & DTRS\(HEAD_DTR\$Right & NONHEAD_DTR\$Left),
+    [$Right, $Mother] = @head_feature_principle,
+    append($LQue, $RQue, $Que),
+    [$LSlash, $RSlash, $Slash] = @union,
+    [$LRel, $RRel, $Rel] = @union,
+    [$LFRel, $RFRel, $FRel] = @union,
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Right, $Left, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(filler_head_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\(LOCAL\$Filler
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\none & F_REL\$LFRel) & @no_to_bind)),
+    $Right = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\($Subj & none) & COMPS\($Comps & []) & SPR\($Spr & spr_saturated)
+                       & SPEC\($Spec & none) & CONJ\($Conj & []))
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & SLASH\(some & ELEM\$Filler) & F_REL\($RFRel & none))
+                    & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\none & F_REL\$FRel) & @no_to_bind))
+      & DTRS\(HEAD_DTR\$Right & NONHEAD_DTR\$Left),
+    [$Right, $Mother] = @head_feature_principle,
+    [$LFRel, $RFRel, $FRel] = @union,
+    [none, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Right, $Left, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(head_relative_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\(
+        LOCAL\($Rel & CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj))
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & SLASH\none & F_REL\none) & @no_to_bind)),
+    $Right = SYNSEM\(
+        LOCAL\CAT\(HEAD\(hpsg_verb_or_comp & MOD\none)
+                   & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))
+        & NONLOCAL\(INHER\(QUE\[] & REL\(some & ELEM\$Rel) & SLASH\none & F_REL\none) & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & SLASH\none & F_REL\none) & @no_to_bind))
+      & DTRS\(HEAD_DTR\$Left & NONHEAD_DTR\$Right),
+    [$Left, $Mother] = @head_feature_principle,
+    [$Left, $Right, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(coord_right_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\(
+        LOCAL\CAT\(HEAD\AGR\$Agr
+                   & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[$RConj, $LConj]))
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & SLASH\none & F_REL\none) & @no_to_bind)),
+    $Right = SYNSEM\($RConj
+        & LOCAL\CAT\(HEAD\(AGR\$Agr & MOD\$Mod)
+                     & VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\[]))
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\none & SLASH\$ToBind & F_REL\none))),
+    $LConj = LOCAL\CAT\(HEAD\MOD\$Mod & VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[$LConj])
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\none & SLASH\$ToBind & F_REL\none)))
+      & DTRS\(HEAD_DTR\$Left & NONHEAD_DTR\$Right),
+    [$Left, $Mother] = @head_feature_principle,
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Left, $Right, $Mother] = @semantic_binary_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+binary_rule(coord_left_schema, $Left, $Right, $Mother) :=
+    $Left = SYNSEM\($LConj
+        & LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$LQue & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\none & SLASH\$ToBind & F_REL\none))),
+    $Right = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[$LConj])
+        & NONLOCAL\(INHER\(QUE\$RQue & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\none & SLASH\$ToBind & F_REL\none))),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\$Rel & SLASH\$Slash & F_REL\$FRel)
+                    & TO_BIND\(QUE\[] & REL\none & SLASH\$ToBind & F_REL\none)))
+      & DTRS\(HEAD_DTR\$Left & NONHEAD_DTR\$Right),
+    [$Left, $Mother] = @head_feature_principle,
+    append($LQue, $RQue, $Que),
+    [$Slash, $Rel, $FRel] = @nonlocal_feature_constraint,
+    [$Left, $Right, $Mother] = @semantic_coordination_principle,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+% ---------------------------------------------------------------------------
+% Unary schemas
+
+unary_rule(empty_filler_head_schema, $Dtr, $Mother) :=
+    $Dtr = SYNSEM\(
+        LOCAL\CAT\(HEAD\hpsg_verb
+                   & VAL\(SUBJ\($Subj & none) & COMPS\($Comps & []) & SPR\($Spr & spr_saturated)
+                          & SPEC\($Spec & none) & CONJ\($Conj & [])))
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & F_REL\none
+                           & SLASH\(some & ELEM\(
+                                 CAT\(HEAD\(hpsg_nominal & MOD\none)
+                                      & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))
+                                 & CONT\HOOK\$Hook)))
+                    & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\$Spr & SPEC\$Spec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\[] & SLASH\none & F_REL\none
+                           & REL\(some & ELEM\(
+                                 CAT\(HEAD\hpsg_nominal
+                                      & VAL\(SUBJ\none & COMPS\[] & SPR\spr_unexp_unsaturated & SPEC\none & CONJ\[]))
+                                 & CONT\HOOK\$Hook)))
+                    & @no_to_bind))
+      & DTRS\(hpsg_dtrs_unary & HEAD_DTR\$Dtr),
+    [$Dtr, $Mother] = @head_feature_principle,
+    [$Dtr, $Mother] = @semantic_unary_principle,
+    $Dtr = PHON\$Phon, $Mother = PHON\$Phon.
+
+unary_rule(empty_spec_head_schema, $Dtr, $Mother) :=
+    $Dtr = SYNSEM\($Spec
+        & LOCAL\CAT\(HEAD\hpsg_nominal
+                     & VAL\(SUBJ\($Subj & none) & COMPS\($Comps & [])
+                            & SPR\(spr_unsaturated & SPR_SYNSEM\LOCAL\(
+                                  CAT\(HEAD\hpsg_det
+                                       & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\(some & ELEM\$Spec) & CONJ\[]))
+                                  & CONT\HOOK\unknown_relation))
+                            & SPEC\($RightSpec & none) & CONJ\($Conj & [])))
+        & NONLOCAL\(INHER\(QUE\$Que & REL\none & SLASH\$Slash & F_REL\none) & @no_to_bind)),
+    $Mother = SYNSEM\(
+        LOCAL\CAT\VAL\(SUBJ\$Subj & COMPS\$Comps & SPR\spr_exp & SPEC\$RightSpec & CONJ\$Conj)
+        & NONLOCAL\(INHER\(QUE\$Que & REL\none & SLASH\$Slash & F_REL\none) & @no_to_bind))
+      & DTRS\(hpsg_dtrs_unary & HEAD_DTR\$Dtr),
+    [$Dtr, $Mother] = @head_feature_principle,
+    [$Dtr, $Mother] = @semantic_unary_principle,
+    $Dtr = PHON\$Phon, $Mother = PHON\$Phon.
+
+unary_rule(free_relative_schema, $Dtr, $Mother) :=
+    $Dtr = SYNSEM\(
+        LOCAL\CAT\(HEAD\(hpsg_verb_or_comp & MOD\none)
+                   & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & SLASH\none
+                           & F_REL\(some & ELEM\($FRel
+                                 & CAT\(HEAD\hpsg_noun
+                                        & VAL\(SUBJ\none & COMPS\[] & SPR\spr_exp & SPEC\none & CONJ\[])))))
+                    & @no_to_bind)),
+    $Mother = SYNSEM\(LOCAL\$FRel
+        & NONLOCAL\(INHER\(QUE\[] & REL\none & SLASH\none & F_REL\none) & @no_to_bind))
+      & DTRS\(hpsg_dtrs_unary & HEAD_DTR\$Dtr),
+    [$Dtr, $Mother] = @semantic_nonheaded_principle,
+    $Dtr = PHON\$Phon, $Mother = PHON\$Phon.
+
+% ---------------------------------------------------------------------------
+% Root condition
+
+root($Sign) :=
+    $Sign = SYNSEM\(
+        LOCAL\CAT\(HEAD\MOD\none & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))
+        & NONLOCAL\(INHER\(REL\none & SLASH\none & F_REL\none) & TO_BIND\(REL\none & SLASH\none & F_REL\none))).

@@ -1,0 +1,37 @@
+% The rules of the small grammar: the head daughter gives the mother its
+% category, modifiee, valence (but the one it takes) and semantics.
+
+binary_rule(subj_head, $Left, $Right, $Mother) :=
+    $Right = CAT\$C & SUBJ\[$Left] & COMPS\[] & SPR\$Sp & MOD\$Mo & SEM\$Sem,
+    $Mother = CAT\$C & SUBJ\[] & COMPS\[] & SPR\$Sp & MOD\$Mo & SEM\$Sem
+        & DTRS\(HD\$Right & NH\$Left).
+
+binary_rule(head_comp, $Left, $Right, $Mother) :=
+    $Left = CAT\$C & SUBJ\$S & COMPS\[$Right | $Rest] & SPR\$Sp & MOD\$Mo & SEM\$Sem,
+    $Mother = CAT\$C & SUBJ\$S & COMPS\$Rest & SPR\$Sp & MOD\$Mo & SEM\$Sem
+        & DTRS\(HD\$Left & NH\$Right).
+
+binary_rule(spec_head, $Left, $Right, $Mother) :=
+    $Left = CAT\det,
+    $Right = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\[$Left] & MOD\$Mo & SEM\$Sem,
+    $Mother = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\[] & MOD\$Mo & SEM\$Sem
+        & DTRS\(HD\$Right & NH\$Left).
+
+binary_rule(adj_head, $Left, $Right, $Mother) :=
+    $Left = CAT\adj & MOD\[$Right],
+    $Right = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\$Sp & MOD\[] & SEM\$Sem,
+    $Mother = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\$Sp & MOD\[] & SEM\$Sem
+        & DTRS\(HD\$Right & NH\$Left).
+
+binary_rule(head_mod, $Left, $Right, $Mother) :=
+    $Left = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\$Sp & MOD\[] & SEM\$Sem,
+    $Right = CAT\p & COMPS\[] & MOD\[$Left],
+    $Mother = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\$Sp & MOD\[] & SEM\$Sem
+        & DTRS\(HD\$Left & NH\$Right).
+
+% A bare noun phrase: a noun without its determiner.
+unary_rule(bare_np, $Dtr, $Mother) :=
+    $Dtr = CAT\(n & $C) & SUBJ\$S & COMPS\$Co & SPR\[_] & MOD\$Mo & SEM\$Sem,
+    $Mother = CAT\$C & SUBJ\$S & COMPS\$Co & SPR\[] & MOD\$Mo & SEM\$Sem & DTRS\HD\$Dtr.
+
+root($Sign) := $Sign = CAT\v & SUBJ\[] & COMPS\[] & SPR\[] & MOD\[].

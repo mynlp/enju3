@@ -1,0 +1,166 @@
+# Configuration of the Enju English grammar for the parser.
+# Paths are relative to this file.  The lexical templates are not here: they
+# are extracted from a treebank by enju3-devel, and each model has its grammar
+# with them (MODEL/grammar/grammar.toml, `templates = "templates.tfs"`).
+
+types = "types.tfs"
+rules = "grammar.tfs"
+
+[parse]
+# Features removed while parsing (restored when building semantics).
+restrict = ["CONT", "PHON", "DTRS", "LEX_SPEC"]
+# Quick check paths (the first element of a list is [0], the value of an
+# optional value \ELEM).
+quick_check = [
+    'SYNSEM\NONLOCAL\INHER\SLASH',
+    'SYNSEM\NONLOCAL\INHER\REL',
+    'SYNSEM\LOCAL\CAT\VAL\CONJ',
+    'SYNSEM\LOCAL\CAT\VAL\COMPS',
+    'SYNSEM\LOCAL\CAT\VAL\SUBJ',
+    'SYNSEM\LOCAL\CAT\VAL\SPR',
+    'SYNSEM\LOCAL\CAT\VAL\SPEC',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD',
+    'SYNSEM\LOCAL\CAT\HEAD\POSTHEAD',
+    'SYNSEM\LOCAL\CAT\VAL\COMPS[0]\LOCAL\CAT\VAL\SUBJ',
+    'SYNSEM\LOCAL\CAT\VAL\COMPS[0]\LOCAL\CAT\VAL\COMPS',
+    'SYNSEM\LOCAL\CAT\HEAD',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD\ELEM\CAT\HEAD',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD\ELEM\CAT\VAL\CONJ',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD\ELEM\CAT\VAL\COMPS',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD\ELEM\CAT\VAL\SUBJ',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD\ELEM\CAT\VAL\SPR',
+    'SYNSEM\LOCAL\CAT\HEAD\MOD\ELEM\CAT\VAL\SPEC',
+    'SYNSEM\NONLOCAL\INHER\SLASH\ELEM\CAT\HEAD',
+    'SYNSEM\NONLOCAL\INHER\REL\ELEM\CAT\HEAD',
+    'SYNSEM\LOCAL\CAT\HEAD\VFORM',
+    'SYNSEM\LOCAL\CAT\VAL\SUBJ\ELEM\LOCAL\CAT\HEAD',
+    'SYNSEM\LOCAL\CAT\VAL\SPR\SPR_SYNSEM\LOCAL\CAT\HEAD',
+    'SYNSEM\NONLOCAL\INHER\SLASH\ELEM\CAT\VAL\COMPS',
+    'SYNSEM\NONLOCAL\INHER\REL\ELEM\CAT\VAL\COMPS',
+]
+
+[semantics]
+# Added to a lexical entry's template when building semantics.
+lexical = '''PHON\[{surface}] & LEX_SPEC\(lex_entry & LEX_TEMPLATE\{template}
+    & LEX_WORD\(word & SURFACE\{surface} & POSITION\{position}))'''
+# Where the daughters are in a mother (by which the words' signs are found in
+# the root sign).
+daughters = ['DTRS\HEAD_DTR', 'DTRS\NONHEAD_DTR']
+
+# Output (read by enju-output, not by the parser): the predicate-argument
+# structures, and the categories and attributes of the nodes of XML and
+# stand-off.
+# A condition holds if all its parts hold: `unifies` / `not_unifies`
+# (a description and the sign), `path` with `is` (exact type) or `under` (the
+# type or a subtype), `relation_under` / `relation_not_under` /
+# `relation_is_not` (the type of the word's relation).
+[output]
+schema_suffix = '_schema'
+# Base POS tags in the predicate-argument relations (-d).
+base_pos = [
+    ['VBD', 'VB'], ['VBG', 'VB'], ['VBN', 'VB'], ['VBP', 'VB'], ['VBZ', 'VB'],
+    ['NNS', 'NN'], ['NNPS', 'NNP'], ['JJR', 'JJ'], ['JJS', 'JJ'], ['RBR', 'RB'], ['RBS', 'RB'],
+]
+head_daughter = 'DTRS\HEAD_DTR'
+head_position = 'SYNSEM\LOCAL\CONT\HOOK\PRED\LEX_WORD\POSITION'
+coordination = ['coord_left_schema']
+# Category of a head (exact type), for words and the head part of phrases.
+head = 'SYNSEM\LOCAL\CAT\HEAD'
+head_symbols = [
+    ['hpsg_head', 'X'], ['hpsg_verbal', 'V'], ['hpsg_nominal', 'N'], ['hpsg_verb', 'V'],
+    ['hpsg_noun', 'N'], ['hpsg_det', 'D'], ['hpsg_adj', 'ADJ'], ['hpsg_adv', 'ADV'],
+    ['hpsg_prep', 'P'], ['hpsg_pl', 'PRT'], ['hpsg_punct', 'PN'], ['hpsg_comma', 'PN'],
+    ['hpsg_conj', 'CONJ'], ['hpsg_comp', 'C'], ['hpsg_subc', 'SC'], ['hpsg_gerund', 'N'],
+    ['hpsg_gap_conj', 'CONJ'],
+]
+# Category of a phrase: the first rule that applies (`{head}`: the head's symbol).
+phrase_cat = [
+    { label = 'S', when = [{ unifies = 'SYNSEM\LOCAL\CAT\(HEAD\(hpsg_verb & VFORM\hpsg_fin) & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))' }] },
+    { label = 'COOD', when = [{ unifies = 'SYNSEM\LOCAL\CAT\(HEAD\hpsg_conj & VAL\CONJ\[bot])' }] },
+    { heads = ['PN', 'PRT'], label = '{head}' },
+    { heads = ['N'], label = 'NP', when = [{ unifies = 'SYNSEM\LOCAL\CAT\VAL\COMPS\[]', not_unifies = 'SYNSEM\LOCAL\CAT\VAL\SPR\spr_unsaturated' }] },
+    { heads = ['V'], label = 'VP', when = [{ unifies = 'SYNSEM\LOCAL\CAT\VAL\COMPS\[]' }] },
+    { heads = ['D'], label = 'DP', when = [{ unifies = 'SYNSEM\LOCAL\CAT\VAL\SUBJ\none' }] },
+    { heads = ['CONJ'], label = 'CONJP', when = [{ unifies = 'SYNSEM\LOCAL\CAT\VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none)' }] },
+    { heads = ['ADJ', 'ADV', 'P'], label = '{head}P', when = [{ unifies = 'SYNSEM\LOCAL\CAT\VAL\(COMPS\[] & SPR\spr_saturated & SPEC\none)' }] },
+    { heads = ['N', 'V', 'D', 'CONJ', 'ADJ', 'ADV', 'P'], label = '{head}X' },
+    { label = '{head}P', when = [{ unifies = 'SYNSEM\LOCAL\CAT\VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[])' }] },
+    { label = '{head}X' },
+]
+# Extra categories of a phrase: every rule that applies, in order.
+xcat = [
+    { label = 'IMP', when = [{ unifies = 'SYNSEM\LOCAL\CAT\(HEAD\(hpsg_verb & VFORM\hpsg_imp) & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))' }] },
+    { label = 'INV', when = [{ unifies = 'SYNSEM\LOCAL\CAT\(HEAD\(hpsg_verb & VFORM\hpsg_fin & INV\hpsg_plus) & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))' }] },
+    { label = 'Q', when = [{ unifies = 'SYNSEM\LOCAL\CAT\(HEAD\(hpsg_verb & VFORM\hpsg_intr) & VAL\(SUBJ\none & COMPS\[] & SPR\spr_saturated & SPEC\none & CONJ\[]))' }] },
+    { label = 'REL', when = [{ unifies = 'SYNSEM\NONLOCAL\INHER\REL\some' }] },
+    { label = 'FREL', when = [{ unifies = 'SYNSEM\NONLOCAL\INHER\F_REL\some' }] },
+    { label = 'TRACE', when = [{ unifies = 'SYNSEM\NONLOCAL\INHER\SLASH\some' }] },
+    { label = 'WH', when = [{ unifies = 'SYNSEM\NONLOCAL\INHER\QUE\[bot|list]' }] },
+]
+
+# Predicate-argument structures: where the relations, their predicates and
+# arguments are in a sign.
+[output.pas]
+lex_spec = 'LEX_SPEC'
+relations = ['SYNSEM\LOCAL\CONT\HOOK', 'SYNSEM\LOCAL\CONT\RELS']
+predicate = 'PRED'
+arguments = [
+    ['MODARG', 'mod'], ['ARG1', 'arg1'], ['ARG2', 'arg2'],
+    ['ARG3', 'arg3'], ['ARG4', 'arg4'], ['ARG5', 'arg5'],
+]
+argument_position = 'PRED\LEX_WORD\POSITION'
+# The semantic head relation of a sentence (ROOT of the -d output).
+head = 'SYNSEM\LOCAL\CONT\HOOK'
+unknown = 'unknown_relation'
+relation_suffix = '_relation'
+
+# Tense, aspect and type of verbs.  A verb gets them from its own sign and from
+# the signs of the words whose relations reach it through `pass`; each sign
+# gives the first `rules` entry that applies and its `type`.
+[output.verb]
+relation_under = 'verb_relation_base'
+pass = [
+    ['aux_arg12_relation', 'ARG2'], ['aux_mod_arg12_relation', 'ARG2'],
+    ['coord_arg12_relation', 'ARG1'], ['coord_arg12_relation', 'ARG2'],
+]
+type = 'SYNSEM\LOCAL\CAT\HEAD\TYPE'
+rules = [
+    { feature = 'aspect', value = 'progressive', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_verb', path = 'SYNSEM\LOCAL\CAT\HEAD\VFORM', is = 'hpsg_pres_part' }] },
+    { feature = 'aspect', value = 'perfect', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_verb', path = 'SYNSEM\LOCAL\CAT\HEAD\VFORM', is = 'hpsg_past_part' }] },
+    { feature = 'tense', value = 'present', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_verb', path = 'SYNSEM\LOCAL\CAT\HEAD\VFORM', under = 'hpsg_fin_pres' }] },
+    { feature = 'tense', value = 'past', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_verb', path = 'SYNSEM\LOCAL\CAT\HEAD\VFORM', under = 'hpsg_fin_past' }] },
+]
+# Output values: tense (one value), aspect (values joined with '-' in this order).
+tense_default = 'untensed'
+aspect_default = 'none'
+aspect_order = ['perfect', 'progressive']
+
+# Other attributes of words, in order: the first rule that applies gives the
+# value (`{type}`: the symbol of the exact type at `path` in `table`; no
+# attribute if it is not in the table).
+[[output.word]]
+name = 'voice'
+rules = [
+    { value = 'passive', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\(AUX\hpsg_aux_minus & VFORM\hpsg_passive_part)', not_unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_gap_conj' }] },
+    { value = 'active', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\AUX\hpsg_aux_minus', not_unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_gap_conj' }] },
+]
+[[output.word]]
+name = 'aux'
+rules = [{ value = '{type}', when = [{ unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_verbal', not_unifies = 'SYNSEM\LOCAL\CAT\HEAD\hpsg_gap_conj' }] }]
+path = 'SYNSEM\LOCAL\CAT\HEAD\AUX'
+table = [
+    ['hpsg_aux', 'minus'], ['hpsg_be', 'minus'], ['hpsg_aux_plus', 'plus'],
+    ['hpsg_aux_modal', 'modal'], ['hpsg_aux_have', 'have'], ['hpsg_aux_be', 'be'],
+    ['hpsg_aux_do', 'do'], ['hpsg_aux_other', 'plus'], ['hpsg_aux_minus', 'minus'],
+    ['hpsg_aux_none', 'minus'], ['hpsg_copular_be', 'copular'],
+]
+[[output.word]]
+name = 'type'
+rules = [{ value = '{type}', when = [{ relation_not_under = 'verb_relation_base', relation_is_not = ['aux_arg12_relation', 'aux_mod_arg12_relation'] }] }]
+path = 'SYNSEM\LOCAL\CAT\HEAD\TYPE'
+table = [
+    ['hpsg_predicative', 'pred'], ['hpsg_noun_modifier', 'noun_mod'],
+    ['hpsg_verb_modifier', 'verb_mod'], ['hpsg_adj_modifier', 'adj_mod'],
+    ['hpsg_prep_modifier', 'prep_mod'], ['hpsg_other_modifier', 'other_mod'],
+    ['hpsg_predicative_modifier', 'pred_mod'],
+]

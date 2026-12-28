@@ -1,0 +1,18 @@
+[package]
+name = "hpsg-parser"
+description = "CKY parser for grammars of hpsg-grammar"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+hpsg-grammar = { path = "../hpsg-grammar" }
+rustc-hash = "2"
+serde = { version = "1", features = ["derive"] }
+tfs-core = { path = "../tfs-core" }
+tfs-text = { path = "../tfs-text" }
+toml = "0.8"
+

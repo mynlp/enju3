@@ -1,0 +1,891 @@
+noun_arg0
+verb_arg1	arg1=0
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=4
+det_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+verb_arg123	arg1=0	arg2=6	arg3=3
+det_arg1	arg1=3
+noun_arg0
+dtv_arg2	arg2=6
+det_arg1	arg1=6
+noun_arg0
+
+det_arg1	arg1=1
+noun_arg0
+aux_arg12	arg1=1	arg2=3
+verb_arg12	arg1=6	arg2=1
+lgs_arg2	arg2=6
+det_arg1	arg1=6
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+comp_arg1	arg1=3
+verb_arg1	arg1=0
+
+noun_arg0
+verb_arg123	arg1=0	arg2=2	arg3=4
+noun_arg0
+comp_arg1	arg1=4
+verb_arg1	arg1=2
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+comp_arg1	arg1=3
+verb_arg12	arg1=0	arg2=4
+adj_arg1	arg1=0
+
+noun_arg0
+coord_arg12	arg1=0	arg2=2
+noun_arg0
+verb_arg1	arg1=1
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg1	arg1=1
+coord_arg12	arg1=2	arg2=4
+verb_arg1	arg1=1
+
+noun_arg0
+verb_arg1	arg1=0
+punct_arg1	arg1=3
+coord_arg12	arg1=1	arg2=5
+noun_arg0
+verb_arg1	arg1=4
+
+det_arg1	arg1=1
+noun_arg0
+relative_arg1	arg1=1
+verb_arg12	arg1=1	arg2=5
+det_arg1	arg1=5
+noun_arg0
+verb_arg1	arg1=1
+
+det_arg1	arg1=1
+noun_arg0
+relative_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=3	arg2=1
+verb_arg12	arg1=1	arg2=6
+adj_arg1	arg1=1
+
+noun_arg0
+aux_arg12	arg1=2	arg2=3
+noun_arg0
+verb_arg12	arg1=2	arg2=0
+
+noun_arg0
+poss_arg12	arg1=2	arg2=0
+noun_arg0
+verb_arg12	arg1=2	arg2=6
+noun_arg0
+poss_arg12	arg1=6	arg2=4
+noun_arg0
+
+noun_arg0
+aux_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+verb_arg12	arg1=0	arg2=4
+noun_arg0
+
+noun_arg0
+aux_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+verb_arg12	arg1=0	arg2=5
+det_arg1	arg1=5
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+comp_arg1	arg1=4
+noun_arg0
+verb_arg12	arg1=3	arg2=5
+adj_arg1	arg1=3
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=4
+adj_arg1	arg1=4
+noun_arg0
+prep_arg12	arg1=4	arg2=7
+det_arg1	arg1=7
+noun_arg0
+adj_arg1	arg1=9
+noun_arg1	arg1=2
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=1	arg2=7
+noun_arg1	arg1=7
+adj_arg1	arg1=7
+noun_arg0
+
+punct_arg1	arg1=7
+noun_arg0
+verb_arg12	arg1=1	arg2=3
+adj_arg1	arg1=1
+punct_arg1	arg1=7
+punct_arg1	arg1=7
+noun_arg0
+verb_arg12	arg1=6	arg2=2
+
+it_arg1	arg1=4
+verb_arg12	arg1=4	arg2=2
+adj_arg1	arg1=4
+comp_arg1	arg1=4
+verb_arg1	arg1=unk
+
+det_arg1	arg1=1
+noun_arg0
+lparen_arg123	arg1=1	arg2=3	arg3=6
+verb_arg12	arg1=unk	arg2=unk
+prep_arg12	arg1=3	arg2=5
+noun_arg0
+rparen_arg0
+verb_arg1	arg1=1
+
+noun_arg0
+verb_arg1	arg1=0
+prep_arg12	arg1=1	arg2=4
+det_arg1	arg1=4
+noun_arg0
+verb_arg1	arg1=0
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=3
+adj_arg1	arg1=1
+prep_arg12	arg1=3	arg2=6
+det_arg1	arg1=6
+noun_arg0
+
+there_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+
+conj_arg12	arg1=7	arg2=3
+det_arg1	arg1=2
+noun_arg0
+verb_arg1	arg1=2
+punct_arg1	arg1=7
+det_arg1	arg1=6
+noun_arg0
+verb_arg1	arg1=6
+
+det_arg1	arg1=1
+noun_arg0
+aux_arg12	arg1=1	arg2=4
+aux_arg12	arg1=1	arg2=4
+verb_arg12	arg1=unk	arg2=1
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=5
+det_arg1	arg1=5
+adj_arg1	arg1=5
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+punct_arg1	arg1=4
+noun_arg0
+verb_arg12	arg1=3	arg2=5
+noun_arg0
+punct_arg1	arg1=4
+
+noun_arg0
+verb_arg1	arg1=0
+prep_arg12	arg1=1	arg2=5
+noun_arg1	arg1=5
+noun_arg1	arg1=5
+noun_arg0
+
+noun_arg0
+verb_arg1	arg1=0
+conj_arg12	arg1=1	arg2=9
+punct_arg1	arg1=5
+noun_arg0
+verb_arg1	arg1=4
+punct_arg1	arg1=5
+punct_arg1	arg1=5
+noun_arg0
+verb_arg12	arg1=8	arg2=5
+
+comp_mod_arg1	mod=4	arg1=1
+verb_arg1	arg1=unk
+punct_arg1	arg1=4
+noun_arg0
+verb_arg1	arg1=3
+
+conj_arg12	arg1=5	arg2=2
+noun_arg0
+verb_arg1	arg1=1
+punct_arg1	arg1=5
+noun_arg0
+verb_arg1	arg1=4
+
+comp_arg1	arg1=2
+noun_arg0
+verb_arg1	arg1=1
+verb_arg12	arg1=2	arg2=4
+noun_arg0
+
+prep_arg12	arg1=6	arg2=2
+det_arg1	arg1=2
+noun_arg0
+punct_arg1	arg1=6
+noun_arg0
+aux_arg12	arg1=4	arg2=6
+verb_arg1	arg1=4
+punct_arg1	arg1=8
+coord_arg12	arg1=6	arg2=11
+noun_arg0
+aux_arg12	arg1=9	arg2=11
+verb_arg1	arg1=9
+
+noun_arg0
+verb_arg12	arg1=0	arg2=5
+punct_arg1	arg1=1
+noun_arg0
+aux_arg12	arg1=3	arg2=5
+verb_arg1	arg1=3
+
+noun_arg0
+verb_arg1	arg1=0
+conj_arg12	arg1=1	arg2=4
+noun_arg0
+verb_arg1	arg1=3
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+adj_arg1	arg1=4
+det_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+det_arg1	arg1=4
+adj_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=5
+det_arg1	arg1=5
+coord_arg12	arg1=2	arg2=4
+det_arg1	arg1=5
+noun_arg0
+
+det_arg1	arg1=2
+adj_arg1	arg1=2
+noun_arg0
+app_arg12	arg1=2	arg2=4
+noun_arg0
+punct_arg1	arg1=6
+verb_arg12	arg1=2	arg2=7
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=6
+det_arg1	arg1=6
+adj_arg1	arg1=6
+noun_arg0
+poss_arg12	arg1=6	arg2=4
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=1	arg2=5
+noun_arg0
+gap_mod_arg12	mod=1	arg1=unk	arg2=8
+adj_arg1	arg1=8
+noun_arg0
+prep_arg12	arg1=6	arg2=10
+noun_arg0
+
+noun_arg0
+noun_arg0
+verb_arg12	arg1=1	arg2=0
+verb_arg12	arg1=0	arg2=4
+noun_arg0
+
+aux_arg12	arg1=1	arg2=2
+noun_arg0
+verb_arg12	arg1=1	arg2=3
+noun_arg0
+
+noun_arg0
+aux_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+verb_arg1	arg1=0
+
+verb_arg12	arg1=unk	arg2=3
+det_arg1	arg1=3
+adj_arg1	arg1=3
+noun_arg0
+
+verb_arg12	arg1=unk	arg2=1
+adj_arg1	arg1=unk
+
+aux_arg12	arg1=unk	arg2=2
+adj_arg1	arg1=2
+verb_arg1	arg1=unk
+adj_arg1	arg1=2
+
+noun_arg0
+aux_arg12	arg1=0	arg2=2
+verb_arg12	arg1=0	arg2=4
+comp_arg1	arg1=4
+verb_arg1	arg1=0
+
+verb_arg12	arg1=unk	arg2=1
+noun_arg0
+verb_arg1	arg1=0
+
+noun_arg0
+verb_arg1	arg1=0
+prep_arg123	arg1=1	arg2=4	arg3=5
+noun_arg1	arg1=4
+noun_arg0
+prep_arg12	arg1=unk	arg2=7
+noun_arg1	arg1=7
+noun_arg0
+
+noun_arg0
+verb_arg1	arg1=0
+conj_arg12	arg1=1	arg2=4
+noun_arg0
+verb_arg1	arg1=3
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+punct_arg1	arg1=4
+noun_arg0
+verb_arg12	arg1=3	arg2=5
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+noun_arg0
+relative_arg1	arg1=2
+verb_arg1	arg1=2
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+adj_arg1	arg1=0
+prep_arg12	arg1=2	arg2=4
+noun_arg0
+
+noun_arg0
+coord_arg12	arg1=0	arg2=2
+noun_arg0
+aux_arg12	arg1=1	arg2=4
+verb_arg1	arg1=1
+
+noun_arg0
+verb_arg1	arg1=0
+punct_arg1	arg1=1
+det_arg1	arg1=4
+noun_arg0
+adj_mod_arg1	mod=1	arg1=4
+
+noun_arg0
+verb_arg1	arg1=0
+punct_arg1	arg1=1
+noun_arg0
+prep_mod_arg12	mod=1	arg1=3	arg2=6
+det_arg1	arg1=6
+noun_arg0
+
+noun_arg0
+verb_arg123	arg1=0	arg2=3	arg3=4
+det_arg1	arg1=3
+noun_arg0
+verb_arg1	arg1=3
+
+noun_arg0
+relative_arg1	arg1=0
+verb_arg12	arg1=0	arg2=4
+det_arg1	arg1=4
+noun_arg0
+verb_arg1	arg1=0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+adj_arg1	arg1=4
+det_arg1	arg1=4
+noun_arg0
+noun_arg0
+verb_arg12	arg1=5	arg2=4
+
+noun_arg0
+noun_arg0
+verb_arg12	arg1=1	arg2=0
+verb_arg12	arg1=0	arg2=5
+det_arg1	arg1=5
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+punct_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=5	arg2=3
+relative_arg1	arg1=3
+verb_arg1	arg1=5
+prep_arg12	arg1=8	arg2=11
+det_arg1	arg1=11
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+punct_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=5	arg2=3
+relative_arg1	arg1=3
+verb_arg12	arg1=5	arg2=9
+adj_arg1	arg1=5
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+det_arg1	arg1=3
+noun_arg0
+punct_arg1	arg1=1
+det_arg1	arg1=6
+noun_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=7	arg2=6
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=3
+adj_arg1	arg1=1
+lparen_arg123	arg1=3	arg2=6	arg3=8
+noun_arg0
+verb_arg12	arg1=5	arg2=7
+noun_arg0
+rparen_arg0
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=3
+adj_arg1	arg1=1
+lparen_arg123	arg1=3	arg2=7	arg3=8
+noun_arg1	arg1=7
+adj_arg1	arg1=7
+noun_arg0
+rparen_arg0
+
+verb_arg12	arg1=unk	arg2=2
+det_arg1	arg1=2
+noun_arg0
+verb_arg12	arg1=0	arg2=5
+det_arg1	arg1=5
+noun_arg0
+
+punct_arg1	arg1=2
+det_arg1	arg1=2
+noun_arg0
+prep_arg12	arg1=2	arg2=5
+det_arg1	arg1=5
+noun_arg0
+punct_arg1	arg1=2
+
+aux_arg12	arg1=1	arg2=2
+noun_arg0
+verb_arg12	arg1=1	arg2=4
+det_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+noun_arg0
+punct_arg1	arg1=1
+aux_mod_arg12	mod=1	arg1=6	arg2=unk
+adj_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+adj_arg1	arg1=0
+punct_arg1	arg1=1
+aux_mod_arg12	mod=1	arg1=6	arg2=unk
+adj_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+aux_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+verb_arg12	arg1=0	arg2=4
+noun_arg0
+
+noun_arg0
+verb_arg1	arg1=0
+conj_arg12	arg1=1	arg2=4
+noun_arg0
+aux_arg12	arg1=3	arg2=unk
+
+noun_arg0
+aux_arg12	arg1=0	arg2=2
+aux_arg12	arg1=0	arg2=unk
+
+noun_arg0
+verb_arg1	arg1=0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+adj_arg12	arg1=0	arg2=4
+adj_arg1	arg1=4
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+adj_arg1	arg1=3
+noun_arg0
+noun_arg0
+verb_arg12	arg1=4	arg2=6
+adj_arg12	arg1=4	arg2=3
+
+it_arg1	arg1=4
+verb_arg12	arg1=4	arg2=2
+noun_arg0
+relative_arg1	arg1=2
+verb_arg1	arg1=2
+
+it_arg1	arg1=5
+verb_arg12	arg1=5	arg2=3
+adj_arg1	arg1=1
+noun_arg0
+noun_arg0
+verb_arg12	arg1=4	arg2=3
+
+it_arg1	arg1=6
+verb_arg12	arg1=6	arg2=2
+prep_arg12	arg1=6	arg2=3
+noun_arg0
+comp_arg1	arg1=6
+noun_arg0
+verb_arg1	arg1=5
+
+verb_arg12	arg1=unk	arg2=1
+noun_arg0
+coord_arg12	arg1=0	arg2=3
+verb_arg12	arg1=unk	arg2=4
+noun_arg0
+verb_arg1	arg1=2
+
+noun_arg0
+app_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=3	arg2=5
+noun_arg0
+punct_arg1	arg1=7
+verb_arg1	arg1=0
+
+det_arg1	arg1=1
+noun_arg0
+adj_arg1	arg1=3
+prep_arg12	arg1=1	arg2=5
+det_arg1	arg1=5
+noun_arg0
+verb_arg1	arg1=1
+
+noun_arg0
+verb_arg1	arg1=0
+punct_arg1	arg1=1
+conj_arg1	arg1=4
+prep_arg12	arg1=1	arg2=6
+det_arg1	arg1=6
+noun_arg0
+
+det_arg1	arg1=1
+verb_arg1	arg1=0
+verb_arg12	arg1=1	arg2=3
+noun_arg0
+
+noun_arg0
+verb_arg123	arg1=0	arg2=4	arg3=2
+adj_arg1	arg1=4
+det_arg1	arg1=4
+noun_arg0
+
+det_arg1	arg1=1
+noun_arg0
+punct_arg1	arg1=1
+relative_arg1	arg1=1
+punct_arg1	arg1=9
+prep_arg12	arg1=9	arg2=6
+noun_arg0
+punct_arg1	arg1=9
+noun_arg0
+verb_arg12	arg1=8	arg2=11
+aux_arg12	arg1=1	arg2=11
+verb_arg1	arg1=1
+punct_arg1	arg1=13
+verb_arg1	arg1=1
+
+noun_arg0
+verb_arg12	arg1=0	arg2=10
+det_arg1	arg1=10
+adj_arg1	arg1=10
+coord_arg12	arg1=3	arg2=6
+noun_arg1	arg1=6
+noun_arg1	arg1=10
+coord_arg12	arg1=4	arg2=8
+noun_arg1	arg1=10
+noun_arg1	arg1=10
+noun_arg0
+
+noun_arg0
+verb_arg1234	arg1=0	arg2=2	arg3=4	arg4=6
+noun_arg0
+adj_arg1	arg1=4
+noun_arg0
+comp_arg1	arg1=6
+verb_arg12	arg1=unk	arg2=7
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+noun_arg0
+gap_mod_arg12	mod=1	arg1=4	arg2=5
+noun_arg0
+noun_arg0
+
+noun_arg0
+verb_arg123	arg1=0	arg2=2	arg3=4
+noun_arg0
+det_arg1	arg1=4
+noun_arg0
+punct_arg1	arg1=6
+gap_mod_arg123	mod=1	arg1=unk	arg2=7	arg3=9
+noun_arg0
+det_arg1	arg1=9
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=4
+det_arg1	arg1=4
+adj_arg1	arg1=4
+noun_arg0
+adj_arg1	arg1=8
+comp_mod_arg1	mod=4	arg1=8
+adj_arg1	arg1=8
+verb_arg1	arg1=4
+
+punct_arg1	arg1=9
+noun_arg1	arg1=9
+punct_arg1	arg1=9
+punct_arg1	arg1=4
+verb_arg12	arg1=5	arg2=9
+noun_arg0
+punct_arg1	arg1=9
+punct_arg1	arg1=9
+noun_arg0
+verb_arg1	arg1=8
+punct_arg1	arg1=9
+
+punct_arg1	arg1=1
+adj_arg1	arg1=unk
+punct_arg1	arg1=1
+noun_arg1	arg1=1
+punct_arg1	arg1=1
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+det_arg1	arg1=3
+noun_arg0
+comp_mod_arg12	mod=3	arg1=5	arg2=7
+noun_arg0
+comp_arg1	arg1=7
+verb_arg1	arg1=5
+prep_arg12	arg1=7	arg2=unk
+
+det_arg1	arg1=1
+noun_arg0
+verb_arg12	arg1=1	arg2=3
+adj_arg12	arg1=1	arg2=7
+comp_arg12	arg1=5	arg2=7
+noun_arg0
+comp_arg1	arg1=7
+verb_arg12	arg1=5	arg2=1
+
+verb_arg12	arg1=unk	arg2=unk
+prep_arg12	arg1=0	arg2=2
+noun_arg0
+
+verb_arg1	arg1=unk
+prep_arg12	arg1=0	arg2=3
+det_arg1	arg1=3
+noun_arg0
+
+verb_arg1	arg1=unk
+
+verb_arg12	arg1=unk	arg2=2
+det_arg1	arg1=2
+noun_arg0
+
+punct_arg1	arg1=5
+det_arg1	arg1=2
+noun_arg0
+punct_arg1	arg1=5
+aux_arg12	arg1=2	arg2=5
+verb_arg1	arg1=2
+
+noun_arg0
+verb_arg1	arg1=0
+prep_arg12	arg1=1	arg2=4
+verb_arg12	arg1=unk	arg2=6
+coord_arg12	arg1=3	arg2=5
+verb_arg12	arg1=unk	arg2=6
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+noun_arg0
+verb_arg1	arg1=2
+coord_arg12	arg1=3	arg2=5
+verb_arg1	arg1=2
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+det_arg1	arg1=3
+noun_arg0
+noun_arg0
+aux_arg12	arg1=4	arg2=6
+verb_arg12	arg1=4	arg2=7
+noun_arg0
+prep_arg12	arg1=7	arg2=3
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=7	arg2=3
+relative_arg1	arg1=3
+comp_arg1	arg1=7
+verb_arg1	arg1=unk
+
+noun_arg0
+verb_arg12	arg1=0	arg2=2
+noun_arg0
+noun_arg0
+verb_arg12	arg1=3	arg2=2
+prep_arg12	arg1=2	arg2=6
+noun_arg0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=7
+punct_arg1	arg1=3
+coord_arg12	arg1=1	arg2=4
+verb_arg12	arg1=0	arg2=7
+punct_arg1	arg1=3
+det_arg1	arg1=7
+noun_arg0
+
+noun_arg0
+aux_arg12	arg1=0	arg2=2
+verb_arg12	arg1=unk	arg2=0
+punct_arg1	arg1=4
+coord_arg12	arg1=2	arg2=6
+adj_arg1	arg1=6
+verb_arg1	arg1=0
+punct_arg1	arg1=4
+
+noun_arg0
+verb_arg12	arg1=0	arg2=8
+adj_arg1	arg1=8
+noun_arg1	arg1=8
+punct_arg1	arg1=5
+coord_arg12	arg1=3	arg2=6
+noun_arg1	arg1=8
+punct_arg1	arg1=8
+noun_arg0
+
+punct_arg1	arg1=6
+noun_arg0
+verb_arg1	arg1=1
+punct_arg1	arg1=6
+punct_arg1	arg1=6
+noun_arg0
+verb_arg12	arg1=5	arg2=2
+punct_arg1	arg1=8
+gap_mod_arg12	mod=6	arg1=unk	arg2=9
+verb_arg12	arg1=5	arg2=12
+comp_arg1	arg1=12
+noun_arg0
+verb_arg12	arg1=11	arg2=13
+adj_arg1	arg1=11
+
+punct_arg1	arg1=6
+noun_arg0
+verb_arg1	arg1=1
+punct_arg1	arg1=6
+punct_arg1	arg1=6
+noun_arg0
+verb_arg12	arg1=5	arg2=2
+punct_arg1	arg1=8
+gap_mod_arg12	mod=6	arg1=unk	arg2=10
+verb_arg1	arg1=5
+coord_arg12	arg1=9	arg2=11
+verb_arg1	arg1=5
+
+noun_arg0
+punct_arg1	arg1=0
+relative_arg12	arg1=3	arg2=0
+noun_arg0
+app_arg12	arg1=3	arg2=6
+noun_arg1	arg1=6
+noun_arg0
+punct_arg1	arg1=8
+verb_arg12	arg1=3	arg2=9
+adj_arg1	arg1=3
+punct_arg1	arg1=11
+verb_arg1	arg1=0
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+adj_arg1	arg1=3
+noun_arg0
+punct_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=5	arg2=3
+relative_arg1	arg1=3
+punct_arg1	arg1=5
+prep_arg12	arg1=5	arg2=10
+noun_arg0
+punct_arg1	arg1=12
+verb_arg12	arg1=5	arg2=13
+adj_arg1	arg1=5
+
+noun_arg0
+verb_arg12	arg1=0	arg2=3
+det_arg1	arg1=3
+noun_arg0
+punct_arg1	arg1=3
+noun_arg0
+prep_arg12	arg1=5	arg2=8
+relative_arg12	arg1=8	arg2=3
+noun_arg0
+punct_arg1	arg1=8
+adj_arg1	arg1=8
+prep_arg12	arg1=10	arg2=13
+noun_arg1	arg1=13
+noun_arg0
+punct_arg1	arg1=16
+aux_arg12	arg1=5	arg2=16
+verb_arg1	arg1=5
+

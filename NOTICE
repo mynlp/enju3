@@ -1,0 +1,20 @@
+Enju 3
+Copyright 2026 Yusuke Miyao
+
+This product includes the Enju English grammar (grammars/english/),
+derived from Enju 2:
+
+  Enju
+  Copyright (c) 2005-2010, Tsujii Laboratory, The University of Tokyo.
+  Licensed under the Apache License, Version 2.0.
+
+The documentation in docs/ (usage.md, output-formats.md, output-examples.md)
+is adapted from the Enju 2 documentation:
+
+  Enju
+  Copyright (c) 2005-2010, Tsujii Laboratory, The University of Tokyo.
+  Licensed under the Apache License, Version 2.0.
+
+The parameters of the sentence splitter (python/enju/punkt.json: lists of
+abbreviations, collocations and sentence starters) are learned from the text
+of the Wall Street Journal sections 02-21 of the Penn Treebank (LDC99T42).

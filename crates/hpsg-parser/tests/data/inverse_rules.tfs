@@ -1,0 +1,23 @@
+% An inverse-schema-like rule file over the English grammar's types, for the
+% workspace tests: rules of its own (named like the grammar's or not), its
+% own macros, and the grammar's macros (@head_feature_principle, @union).
+
+@nominal_subject := SYNSEM\LOCAL\CAT\HEAD\hpsg_nominal.
+% Shadows nothing in the grammar; a disjunction tried in order.
+@finite_or_base := SYNSEM\LOCAL\CAT\HEAD\VFORM\hpsg_fin ; SYNSEM\LOCAL\CAT\HEAD\VFORM\hpsg_base.
+
+binary_rule(subj_head_schema, $Left, $Right, $Mother) :=
+    $Left = @nominal_subject & SYNSEM\NONLOCAL\INHER\SLASH\$LSlash,
+    $Right = SYNSEM\(LOCAL\CAT\VAL\SUBJ\(some & ELEM\$Subj) & NONLOCAL\INHER\SLASH\$RSlash),
+    $Left = SYNSEM\$Subj,
+    $Mother = SYNSEM\(LOCAL\CAT\VAL\SUBJ\none & NONLOCAL\INHER\SLASH\$Slash)
+      & DTRS\(HEAD_DTR\$Right & NONHEAD_DTR\$Left),
+    $Mother = @finite_or_base,
+    [$Right, $Mother] = @head_feature_principle,
+    [$LSlash, $RSlash, $Slash] = @union,
+    $Left = PHON\$LPhon, $Right = PHON\$RPhon, $Mother = PHON\$Phon,
+    append($LPhon, $RPhon, $Phon).
+
+unary_rule(identity, $Dtr, $Mother) := $Dtr = $Mother.
+
+root($Sign) := $Sign = SYNSEM\(LOCAL\CAT\HEAD\hpsg_verb & NONLOCAL\INHER\SLASH\none).

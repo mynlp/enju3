@@ -1,0 +1,15 @@
+# A small grammar for the tests of enju.core (not the Enju grammar: no
+# [output]).  Paths are relative to this file.
+
+types = "types.tfs"
+templates = "templates.tfs"
+rules = "grammar.tfs"
+
+[parse]
+restrict = ["SEM", "ORTH", "DTRS"]
+quick_check = ['CAT', 'SUBJ', 'COMPS', 'SPR', 'MOD', 'COMPS[0]\CAT', 'MOD[0]\CAT']
+
+[semantics]
+# A word's lemma (a property given with each word) is its predicate.
+lexical = '''ORTH\{surface} & SEM\(PRED\{lemma} & IDX\{position})'''
+daughters = ['DTRS\HD', 'DTRS\NH']

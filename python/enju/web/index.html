@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enju Parser</title>
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #dcdcd8;
+  --accent: #2f6fdf; --accent-weak: #e6eefc; --ok: #2e8b57; --warn: #b7791f; --bad: #c53030;
+  --node: #1d1d1f; --edge: #a0a09a; --word: #1d1d1f; --pos: #8a8a85; --sel: #ffe58a;
+  --arg1: #2f6fdf; --arg2: #d0453a; --arg3: #2e8b57; --arg4: #8e44ad; --mod: #c27c0e; --other: #6b6b70;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618; --panel: #1f1f22; --text: #ececec; --muted: #9a9aa0; --line: #34343a;
+    --accent: #6ea0ff; --accent-weak: #22324f; --ok: #5fc48a; --warn: #e0a84a; --bad: #f07070;
+    --node: #ececec; --edge: #6a6a70; --word: #ececec; --pos: #8f8f95; --sel: #6b5a10;
+    --arg1: #6ea0ff; --arg2: #f07a6e; --arg3: #5fc48a; --arg4: #c08ae0; --mod: #e0a84a; --other: #9a9aa0;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+header { padding: 20px 24px 8px; }
+header h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: .2px; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+main { padding: 8px 24px 40px; max-width: 1400px; }
+.input { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px; font: 15px/1.5 inherit; font-family: inherit; background: var(--bg); color: var(--text); }
+textarea:focus { outline: 2px solid var(--accent-weak); border-color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.controls label { display: flex; gap: 6px; align-items: center; }
+select, input[type=number] { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 6px; }
+input[type=number] { width: 56px; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 7px 16px; cursor: pointer;
+  background: var(--accent); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+.hint { margin-left: auto; }
+.sentence { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-top: 16px; overflow: hidden; }
+.shead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.stext { font-weight: 550; }
+.badge { font-size: 12px; border-radius: 999px; padding: 1px 9px; border: 1px solid currentColor; white-space: nowrap; }
+.badge.success { color: var(--ok); } .badge.fragmental { color: var(--warn); } .badge.failure { color: var(--bad); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 14px 0; }
+.tab { font-size: 13px; padding: 4px 10px; border-radius: 6px 6px 0 0; cursor: pointer; color: var(--muted);
+  border: 1px solid transparent; border-bottom: 0; background: none; font-weight: 500; }
+.tab.on { color: var(--text); border-color: var(--line); background: var(--bg); }
+.views { display: flex; gap: 2px; margin-left: auto; }
+.views .tab { border-radius: 6px; border: 1px solid transparent; }
+.views .tab.on { border-color: var(--line); }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; border-top: 1px solid var(--line); background: var(--bg); }
+@media (max-width: 800px) { .body { grid-template-columns: 1fr; } }
+.canvas { overflow-x: auto; padding: 12px; min-height: 120px; }
+.details { border-left: 1px solid var(--line); padding: 12px; font-size: 13px; background: var(--panel); }
+.details h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.details table { border-collapse: collapse; width: 100%; }
+.details td { padding: 2px 4px; vertical-align: top; word-break: break-all; }
+.details td:first-child { color: var(--muted); white-space: nowrap; width: 1%; }
+pre { margin: 0; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+svg text { fill: var(--text); }
+.n-label { font-size: 13px; font-weight: 600; fill: var(--node); }
+.n-schema { font-size: 10.5px; fill: var(--muted); }
+.n-box { fill: transparent; cursor: pointer; }
+.n-box:hover, .n-box.sel { fill: var(--sel); }
+.edge { stroke: var(--edge); stroke-width: 1; fill: none; }
+.w-text { font-size: 14px; fill: var(--word); }
+.w-pos { font-size: 10.5px; fill: var(--pos); }
+.arc { fill: none; stroke-width: 1.4; }
+.arc-label { font-size: 10.5px; font-weight: 600; }
+.reltable { border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+.reltable th { text-align: left; color: var(--muted); font-weight: 600; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); }
+.reltable td { padding: 2px 10px 2px 0; }
+.error { color: var(--bad); margin-top: 14px; }
+.signpanel { border-top: 1px solid var(--line); background: var(--panel); }
+.signpanel:empty { display: none; }
+.signbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; padding: 8px 14px; font-size: 13px; color: var(--muted); }
+.signbar b { color: var(--text); font-weight: 600; }
+.signbar button { font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 6px; background: var(--bg);
+  color: var(--text); border: 1px solid var(--line); }
+.signview { overflow: auto; max-height: 75vh; padding: 4px 14px 14px; }
+.avm { display: inline-flex; vertical-align: top; position: relative; padding: 1px 7px; margin: 1px 0;
+  font: 12.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.avm::before, .avm::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px;
+  border: 1.2px solid var(--muted); }
+.avm::before { left: 0; border-right: 0; }
+.avm::after { right: 0; border-left: 0; }
+.avm table { border-collapse: collapse; }
+.avm td { padding: 0 4px 0 0; vertical-align: top; }
+.avm td.f { color: var(--muted); font-size: 11px; letter-spacing: .3px; padding-top: 2px; cursor: pointer; white-space: nowrap;
+  user-select: none; }
+.avm td.f:hover { color: var(--accent); }
+.ty { font-style: italic; color: var(--text); white-space: nowrap; font: italic 12.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.avm .ty { display: block; }
+.fold { color: var(--accent); cursor: pointer; font: 12.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.tag { display: inline-block; min-width: 15px; padding: 0 3px; margin-right: 3px; border: 1px solid var(--text);
+  font: 600 10.5px/14px -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; vertical-align: top;
+  margin-top: 2px; cursor: default; }
+.tag.hl { background: var(--sel); }
+.lst { display: inline-flex; align-items: flex-start; gap: 4px; font: 12.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.lst > .br { color: var(--muted); padding-top: 1px; }
+.atom { font: 12.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+.val { display: inline-flex; align-items: flex-start; }
+.empty { color: var(--muted); font-size: 13px; padding: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Enju</h1>
+  <p>HPSG parsing with phrase structures and predicate-argument relations.</p>
+</header>
+<main>
+  <div class="input">
+    <textarea id="text" spellcheck="false">The dog that I saw yesterday chased a cat into the garden.</textarea>
+    <div class="controls">
+      <label>Input
+        <select id="mode">
+          <option value="text">Running text</option>
+          <option value="lines">One sentence per line</option>
+          <option value="tokenized">Tokenized (words separated by spaces)</option>
+        </select>
+      </label>
+      <label>N-best <input id="nbest" type="number" min="1" max="20" value="1"></label>
+      <label><input id="signs" type="checkbox" checked> Signs</label>
+      <button id="go">Parse</button>
+      <span class="hint">Ctrl/⌘ + Enter to parse</span>
+    </div>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+"use strict";
+const SVG = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const measure = (() => {
+  const c = document.createElement("canvas").getContext("2d");
+  return (text, px, weight = 400) => {
+    c.font = `${weight} ${px}px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
+    return c.measureText(text).width;
+  };
+})();
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function svgEl(tag, attrs = {}, text) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function labelColor(label) {
+  const k = { ARG1: "arg1", ARG2: "arg2", ARG3: "arg3", ARG4: "arg4", MOD: "mod" }[label.toUpperCase()] || "other";
+  return `var(--${k})`;
+}
+
+async function parse() {
+  const btn = $("go");
+  btn.disabled = true;
+  $("out").replaceChildren(el("p", { class: "empty" }, "Parsing…"));
+  try {
+    const res = await fetch("/parse", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: $("text").value, mode: $("mode").value, nbest: +$("nbest").value || 1,
+                             signs: $("signs").checked }),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    $("out").replaceChildren(...data.sentences.map(sentenceCard));
+    if (!data.sentences.length) $("out").replaceChildren(el("p", { class: "empty" }, "No sentences."));
+    if (data.left_out) $("out").append(el("p", { class: "empty" },
+      `${data.left_out} more sentence(s) not parsed: a request is parsed for a limited number of parses and time.`));
+  } catch (e) {
+    $("out").replaceChildren(el("p", { class: "error" }, "Error: " + e.message));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function sentenceCard(s) {
+  const card = el("section", { class: "sentence" });
+  const head = el("div", { class: "shead" });
+  head.append(el("span", { class: "stext" }, s.text || "(empty)"));
+  head.append(el("span", { class: "badge " + s.kind }, s.status));
+  card.append(head);
+  if (!s.parses.length || !s.parses[0].trees.length) {
+    const body = el("div", { class: "canvas" });
+    body.append(el("p", { class: "empty" }, "No parse."));
+    card.append(body);
+    return card;
+  }
+  const bar = el("div", { class: "tabs" });
+  const parseTabs = el("div", { style: "display:flex;gap:4px;flex-wrap:wrap" });
+  const views = el("div", { class: "views" });
+  bar.append(parseTabs, views);
+  card.append(bar);
+  const body = el("div", { class: "body" });
+  const canvas = el("div", { class: "canvas" });
+  const details = el("div", { class: "details" });
+  body.append(canvas, details);
+  const signPanel = el("div", { class: "signpanel" });
+  card.append(body, signPanel);
+
+  let cur = 0, view = initialView;
+  const VIEWS = [["tree", "Tree"], ["rel", "Relations"], ["dep", "-d"], ["xml", "XML"], ["so", "Stand-off"], ["json", "JSON"]];
+  function render() {
+    const p = s.parses[cur];
+    for (const [i, t] of [...parseTabs.children].entries()) t.classList.toggle("on", i === cur);
+    for (const t of views.children) t.classList.toggle("on", t.dataset.v === view);
+    details.replaceChildren(el("h3", {}, "Details"), el("p", { class: "empty" },
+      p.sign ? "Click a node or a word (its sign is shown below)." : "Click a node or a word."));
+    signPanel.replaceChildren();
+    if (view === "tree") canvas.replaceChildren(drawTree(p, s, details, signPanel));
+    else if (view === "rel") canvas.replaceChildren(drawRelations(p, s), relationTable(p, s));
+    else canvas.replaceChildren(el("pre", {}, view === "dep" ? p.dep : view === "xml" ? p.xml
+      : view === "json" ? JSON.stringify(JSON.parse(p.json), null, 1) : p.so));
+  }
+  if (s.parses.length > 1) {
+    s.parses.forEach((p, i) => {
+      const t = el("button", { class: "tab" }, `#${i + 1}  ${p.score == null ? "" : p.score.toFixed(2)}`);
+      t.onclick = () => { cur = i; render(); };
+      parseTabs.append(t);
+    });
+  } else if (s.parses[0].score != null) {
+    parseTabs.append(el("span", { class: "tab on", style: "cursor:default" }, `score ${s.parses[0].score.toFixed(2)}`));
+  }
+  for (const [v, name] of VIEWS) {
+    const t = el("button", { class: "tab" }, name);
+    t.dataset.v = v;
+    t.onclick = () => { view = v; render(); };
+    views.append(t);
+  }
+  render();
+  return card;
+}
+
+// ---- phrase structure tree ----
+function drawTree(p, s, details, signPanel) {
+  const toks = [];
+  const collect = n => { if (n.tag === "tok") toks.push(n); n.children.forEach(collect); };
+  p.trees.forEach(collect);
+  const words = s.words;
+  const GAP = 18, LEVEL = 46, TOP = 22;
+  // word columns
+  const col = new Map();
+  let x = 10;
+  const tokIndex = new Map(toks.map((t, i) => [t, i]));
+  const widths = toks.map(t => Math.max(measure(t.text, 14), measure(t.attrs.pos || "", 10.5), 24));
+  toks.forEach((t, i) => { col.set(t, x + widths[i] / 2); x += widths[i] + GAP; });
+  const width = x;
+  // depth of the phrases (a cons over a single tok is a preterminal)
+  let maxDepth = 0;
+  const layout = (n, d) => {
+    n.depth = d;
+    if (n.tag === "tok") { n.x = col.get(n); return; }
+    const kids = n.children;
+    kids.forEach(c => layout(c, c.tag === "tok" ? d : d + 1));
+    maxDepth = Math.max(maxDepth, d);
+    n.x = (kids[0].x + kids[kids.length - 1].x) / 2;
+  };
+  p.trees.forEach(t => layout(t, 0));
+  const wordY = TOP + (maxDepth + 1) * LEVEL;
+  const svg = svgEl("svg", { width, height: wordY + 40 });
+  const yOf = n => TOP + n.depth * LEVEL;
+  let selected = null;
+  // a word's sign is that of the phrase over it alone
+  const parent = new Map();
+  const link = n => n.children.forEach(c => { parent.set(c, n); link(c); });
+  p.trees.forEach(link);
+  const select = (box, n) => {
+    if (selected) selected.classList.remove("sel");
+    selected = box; box.classList.add("sel");
+    showDetails(details, n, s);
+    const c = n.tag === "tok" ? parent.get(n) : n;
+    if (p.sign && c) showSign(signPanel, p.sign, c, n.tag === "tok" ? n.text : null);
+  };
+  const draw = n => {
+    if (n.tag === "tok") return;
+    const y = yOf(n);
+    for (const c of n.children) {
+      const cy = c.tag === "tok" ? wordY - 14 : yOf(c) - 13;
+      svg.append(svgEl("path", { class: "edge", d: `M${n.x},${y + 6} L${c.x},${cy}` }));
+      draw(c);
+    }
+    const label = n.attrs.cat + (n.attrs.xcat ? "-" + n.attrs.xcat : "");
+    const w = Math.max(measure(label, 13, 600), measure(n.attrs.schema || "", 10.5)) + 10;
+    const box = svgEl("rect", { class: "n-box", x: n.x - w / 2, y: y - 14, width: w, height: 20, rx: 4 });
+    box.onclick = () => select(box, n);
+    svg.append(box);
+    const t = svgEl("text", { class: "n-label", x: n.x, y: y, "text-anchor": "middle", "pointer-events": "none" }, label);
+    svg.append(t);
+    const title = svgEl("title", {}, n.attrs.schema ? `${label}  (${n.attrs.schema})` : label);
+    box.append(title);
+  };
+  p.trees.forEach(draw);
+  toks.forEach((t, i) => {
+    const g = svgEl("g", { style: "cursor:pointer" });
+    const w = widths[i] + 6;
+    const box = svgEl("rect", { class: "n-box", x: t.x - w / 2, y: wordY - 13, width: w, height: 34, rx: 4 });
+    g.append(box,
+      svgEl("text", { class: "w-text", x: t.x, y: wordY + 2, "text-anchor": "middle" }, t.text),
+      svgEl("text", { class: "w-pos", x: t.x, y: wordY + 16, "text-anchor": "middle" }, t.attrs.pos || ""));
+    g.onclick = () => select(box, t);
+    svg.append(g);
+  });
+  return svg;
+}
+
+function showDetails(details, n, s) {
+  const tbl = el("table");
+  const skip = new Set(["id"]);
+  const add = (k, v) => { const tr = el("tr"); tr.append(el("td", {}, k), el("td", {}, v)); tbl.append(tr); };
+  if (n.tag === "tok") add("word", n.text);
+  for (const [k, v] of Object.entries(n.attrs)) if (!skip.has(k)) add(k, v);
+  details.replaceChildren(el("h3", {}, n.tag === "tok" ? "Word" : "Phrase"), tbl);
+}
+
+// ---- signs as attribute-value matrices ----
+// Features folded at first (the daughters' signs are in a phrase's sign).
+const FOLDED = new Set(["DTRS"]);
+
+function showSign(panel, sign, n, word) {
+  const root = sign.ids[n.attrs.id];
+  if (root === undefined) { panel.replaceChildren(); return; }
+  const nodes = sign.nodes;
+  // paths (from the root) of the folded and unfolded values
+  const folded = new Set(), unfolded = new Set();
+  const isFolded = (path, f) => folded.has(path) || (FOLDED.has(f) && !unfolded.has(path));
+  const view = el("div", { class: "signview" });
+  const title = word ? `${word}  ${n.attrs.cat}` : `${n.attrs.cat}${n.attrs.schema ? "  (" + n.attrs.schema + ")" : ""}`;
+  const bar = el("div", { class: "signbar" });
+  const expand = el("button", {}, "Unfold all"), fold = el("button", {}, "Fold to depth 2"), reset = el("button", {}, "Reset");
+  bar.append(el("b", {}, "Sign"), el("span", {}, title), expand, fold, reset);
+  panel.replaceChildren(bar, view);
+  // shared nodes get tags (numbered in the order they are shown)
+  const indeg = new Map([[root, 1]]);
+  const stack = [root];
+  while (stack.length) {
+    const x = stack.pop();
+    for (const c of kids(nodes[x])) {
+      const d = (indeg.get(c) || 0) + 1;
+      indeg.set(c, d);
+      if (d === 1) stack.push(c);
+    }
+  }
+  let depthFold = null;
+  const draw = () => {
+    const tags = new Map(), shown = new Set();
+    const tagOf = x => {
+      if (!tags.has(x)) tags.set(x, tags.size + 1);
+      const t = el("span", { class: "tag" }, String(tags.get(x)));
+      t.dataset.tag = tags.get(x);
+      return t;
+    };
+    const value = (x, path, depth) => {
+      const v = el("span", { class: "val" });
+      if (indeg.get(x) > 1) {
+        v.append(tagOf(x));
+        if (shown.has(x)) return v;
+        shown.add(x);
+      }
+      const nd = nodes[x];
+      if (nd.feats && nd.feats.length) {
+        const box = el("span", { class: "avm" });
+        const tbl = el("table");
+        const head = el("tr"), th = el("td", { colspan: 2 });
+        th.append(el("span", { class: "ty" }, nd.type));
+        head.append(th);
+        tbl.append(head);
+        for (const [f, c] of nd.feats) {
+          const p = path + "/" + f;
+          const tr = el("tr"), fc = el("td", { class: "f", title: "click to fold or unfold" }, f), vc = el("td");
+          const isF = depthFold !== null ? (depth + 1 >= depthFold && !unfolded.has(p)) || folded.has(p) : isFolded(p, f);
+          fc.onclick = () => {
+            if (isF) { folded.delete(p); unfolded.add(p); } else { unfolded.delete(p); folded.add(p); }
+            draw();
+          };
+          if (isF) {
+            const fd = el("span", { class: "fold", title: "click to unfold" }, foldText(nodes[c]));
+            fd.onclick = fc.onclick;
+            if (indeg.get(c) > 1) vc.append(tagOf(c));
+            vc.append(fd);
+          } else vc.append(value(c, p, depth + 1));
+          tr.append(fc, vc);
+          tbl.append(tr);
+        }
+        box.append(tbl);
+        v.append(box);
+      } else if (nd.list) {
+        const l = el("span", { class: "lst" });
+        l.append(el("span", { class: "br" }, "⟨"));
+        nd.list.forEach((c, i) => {
+          if (i) l.append(el("span", { class: "br" }, ","));
+          l.append(value(c, path + "/" + i, depth + 1));
+        });
+        if (nd.tail !== undefined) {
+          l.append(el("span", { class: "br" }, "|"));
+          l.append(value(nd.tail, path + "/tail", depth + 1));
+        }
+        l.append(el("span", { class: "br" }, "⟩"));
+        v.append(l);
+      } else v.append(atom(nd));
+      return v;
+    };
+    view.replaceChildren(value(root, "", 0));
+    // highlight the occurrences of a tag
+    for (const t of view.querySelectorAll(".tag")) {
+      const same = () => view.querySelectorAll(`.tag[data-tag="${t.dataset.tag}"]`);
+      t.onmouseenter = () => same().forEach(e => e.classList.add("hl"));
+      t.onmouseleave = () => same().forEach(e => e.classList.remove("hl"));
+    }
+  };
+  expand.onclick = () => { depthFold = null; folded.clear(); unfoldAll(); draw(); };
+  fold.onclick = () => { depthFold = 2; folded.clear(); unfolded.clear(); draw(); };
+  reset.onclick = () => { depthFold = null; folded.clear(); unfolded.clear(); draw(); };
+  // unfolding everything: the default folds are overridden at every path
+  const unfoldAll = () => {
+    const seen = new Set();
+    const walk = (x, path) => {
+      const nd = nodes[x];
+      if (seen.has(x)) return;
+      seen.add(x);
+      for (const [f, c] of nd.feats || []) { unfolded.add(path + "/" + f); walk(c, path + "/" + f); }
+      (nd.list || []).forEach((c, i) => walk(c, path + "/" + i));
+      if (nd.tail !== undefined) walk(nd.tail, path + "/tail");
+    };
+    walk(root, "");
+  };
+  draw();
+}
+
+function kids(nd) {
+  const k = (nd.feats || []).map(([, c]) => c);
+  if (nd.list) k.push(...nd.list);
+  if (nd.tail !== undefined) k.push(nd.tail);
+  return k;
+}
+
+function atom(nd) {
+  if (nd.string !== undefined) return el("span", { class: "atom" }, JSON.stringify(nd.string));
+  if (nd.int !== undefined) return el("span", { class: "atom" }, String(nd.int));
+  if (nd.float !== undefined) return el("span", { class: "atom" }, String(nd.float));
+  if (nd.list) return el("span", { class: "atom" }, "⟨⟩");
+  return el("span", { class: "ty" }, nd.elem ? `list(${nd.elem})` : nd.type);
+}
+
+// a folded value: its type (or kind) and an ellipsis
+function foldText(nd) {
+  if (nd.feats) return `${nd.type} […]`;
+  if (nd.list) return nd.list.length || nd.tail !== undefined ? "⟨…⟩" : "⟨⟩";
+  if (nd.string !== undefined) return JSON.stringify(nd.string);
+  if (nd.int !== undefined) return String(nd.int);
+  return nd.type || "…";
+}
+
+// ---- predicate-argument relations ----
+function drawRelations(p, s) {
+  const words = s.words;
+  const GAP = 22;
+  const widths = words.map(w => Math.max(measure(w.surface, 14), measure(w.pos, 10.5), 20));
+  const xs = [];
+  let x = 14;
+  widths.forEach(w => { xs.push(x + w / 2); x += w + GAP; });
+  const arcs = [];
+  const heads = [];
+  for (const r of p.relations) {
+    if (r.head != null) heads.push(r.head);
+    for (const [i, pred, args] of r.pas)
+      for (const [label, a] of args) if (a != null && a !== i) arcs.push({ from: i, to: a, label: label.toUpperCase(), pred });
+  }
+  // levels: above all arcs strictly inside the span
+  arcs.sort((a, b) => Math.abs(a.from - a.to) - Math.abs(b.from - b.to));
+  for (const a of arcs) {
+    const lo = Math.min(a.from, a.to), hi = Math.max(a.from, a.to);
+    a.level = 1 + Math.max(0, ...arcs.filter(b => b.level && Math.min(b.from, b.to) >= lo
+      && Math.max(b.from, b.to) <= hi).map(b => b.level));
+  }
+  const maxLevel = Math.max(1, ...arcs.map(a => a.level));
+  const STEP = 22, base = 34 + maxLevel * STEP;
+  const svg = svgEl("svg", { width: x, height: base + 40 });
+  const defs = svgEl("defs");
+  svg.append(defs);
+  const markers = new Map();
+  const marker = color => {
+    if (!markers.has(color)) {
+      const id = "m" + Math.random().toString(36).slice(2);
+      const m = svgEl("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+      m.append(svgEl("path", { d: "M0,0 L10,5 L0,10 z", fill: color }));
+      defs.append(m);
+      markers.set(color, id);
+    }
+    return markers.get(color);
+  };
+  for (const a of arcs) {
+    const color = labelColor(a.label);
+    const x1 = xs[a.from] + (a.to > a.from ? 4 : -4), x2 = xs[a.to] + (a.to > a.from ? -4 : 4);
+    const y = base - 16, top = base - 16 - a.level * STEP;
+    const path = svgEl("path", { class: "arc", stroke: color, "marker-end": `url(#${marker(color)})`,
+      d: `M${x1},${y} C${x1},${top} ${x2},${top} ${x2},${y}` });
+    path.append(svgEl("title", {}, `${words[a.from].surface} (${a.pred}) —${a.label}→ ${words[a.to].surface}`));
+    svg.append(path);
+    const mid = (x1 + x2) / 2, ly = (y + 3 * top) / 4 - 3;
+    const lw = measure(a.label, 10.5, 600) + 6;
+    svg.append(svgEl("rect", { x: mid - lw / 2, y: ly - 10, width: lw, height: 13, rx: 3, fill: "var(--bg)" }));
+    svg.append(svgEl("text", { class: "arc-label", x: mid, y: ly, "text-anchor": "middle", fill: color }, a.label));
+  }
+  for (const h of heads) {
+    svg.append(svgEl("text", { class: "arc-label", x: xs[h], y: 12, "text-anchor": "middle", fill: "var(--muted)" }, "ROOT"));
+    svg.append(svgEl("path", { class: "arc", stroke: "var(--muted)", "stroke-dasharray": "3 3", d: `M${xs[h]},16 L${xs[h]},${base - 18}` }));
+  }
+  words.forEach((w, i) => {
+    svg.append(svgEl("text", { class: "w-text", x: xs[i], y: base + 2, "text-anchor": "middle" }, w.surface));
+    svg.append(svgEl("text", { class: "w-pos", x: xs[i], y: base + 16, "text-anchor": "middle" }, w.pos));
+  });
+  return svg;
+}
+
+function relationTable(p, s) {
+  const words = s.words;
+  const t = el("table", { class: "reltable" });
+  const hr = el("tr");
+  for (const h of ["Predicate", "Type", "Label", "Argument"]) hr.append(el("th", {}, h));
+  t.append(hr);
+  const word = i => i == null ? "(unknown)" : `${words[i].surface}/${i}`;
+  for (const r of p.relations) {
+    const root = el("tr");
+    root.append(el("td", {}, "ROOT"), el("td", {}, ""), el("td", {}, ""), el("td", {}, word(r.head)));
+    t.append(root);
+    for (const [i, pred, args] of r.pas) for (const [label, a] of args) {
+      const tr = el("tr");
+      const lab = el("td", {}, label.toUpperCase());
+      lab.style.color = labelColor(label);
+      tr.append(el("td", {}, word(i)), el("td", {}, pred), lab, el("td", {}, word(a)));
+      t.append(tr);
+    }
+  }
+  return t;
+}
+
+// ?q=TEXT&mode=lines&nbest=2&view=rel parses at once (links to results)
+const params = new URLSearchParams(location.search);
+const initialView = ["tree", "rel", "dep", "xml", "so", "json"].includes(params.get("view")) ? params.get("view") : "tree";
+$("go").onclick = parse;
+$("text").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) parse(); });
+if (params.has("q")) {
+  $("text").value = params.get("q");
+  if (params.has("mode")) $("mode").value = params.get("mode");
+  if (params.has("nbest")) $("nbest").value = params.get("nbest");
+  parse();
+}
+</script>
+</body>
+</html>

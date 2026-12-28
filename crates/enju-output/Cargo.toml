@@ -1,0 +1,20 @@
+[package]
+name = "enju-output"
+description = "Output of the parses of the Enju grammar: predicate-argument structures, XML, stand-off, JSON"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+hpsg-parser = { path = "../hpsg-parser" }
+rustc-hash = "2"
+serde = { version = "1", features = ["derive"] }
+tfs-core = { path = "../tfs-core" }
+tfs-text = { path = "../tfs-text" }
+toml = "0.8"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

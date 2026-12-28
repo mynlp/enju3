@@ -1,0 +1,16 @@
+{"words": ["John", "sleeps"], "tree": "(subj_head \"NP\" \"V_intrans\")"}
+{"words": ["Mary", "saw", "John"], "tree": "(subj_head \"NP\" (head_comp \"V_trans\" \"NP\"))"}
+{"words": ["the", "dog", "barks"], "tree": "(subj_head (spec_head \"D\" \"N\") \"V_intrans\")"}
+{"words": ["dogs", "bark"], "tree": "(subj_head (bare_np \"N\") \"V_intrans\")"}
+{"words": ["the", "big", "dog", "chased", "a", "cat"], "tree": "(subj_head (spec_head \"D\" (adj_head \"A\" \"N\")) (head_comp \"V_trans\" (spec_head \"D\" \"N\")))"}
+{"words": ["John", "saw", "the", "man", "with", "a", "telescope"], "tree": "(subj_head \"NP\" (head_mod (head_comp \"V_trans\" (spec_head \"D\" \"N\")) (head_comp \"P_v\" (spec_head \"D\" \"N\"))))"}
+{"words": ["Mary", "saw", "the", "dog", "with", "a", "hat"], "tree": "(subj_head \"NP\" (head_comp \"V_trans\" (head_mod (spec_head \"D\" \"N\") (head_comp \"P_n\" (spec_head \"D\" \"N\")))))"}
+{"words": ["cats", "chased", "dogs"], "tree": "(subj_head (bare_np \"N\") (head_comp \"V_trans\" (bare_np \"N\")))"}
+{"words": ["a", "small", "cat", "sleeps"], "tree": "(subj_head (spec_head \"D\" (adj_head \"A\" \"N\")) \"V_intrans\")"}
+{"words": ["Mary", "sleeps", "in", "the", "park"], "tree": "(subj_head \"NP\" (head_mod \"V_intrans\" (head_comp \"P_v\" (spec_head \"D\" \"N\"))))"}
+{"words": ["the", "man", "with", "a", "hat", "sleeps"], "tree": "(subj_head (head_mod (spec_head \"D\" \"N\") (head_comp \"P_n\" (spec_head \"D\" \"N\"))) \"V_intrans\")"}
+{"words": ["John", "chased", "the", "cat", "in", "the", "park"], "tree": "(subj_head \"NP\" (head_mod (head_comp \"V_trans\" (spec_head \"D\" \"N\")) (head_comp \"P_v\" (spec_head \"D\" \"N\"))))"}
+{"words": ["big", "dogs", "bark"], "tree": "(subj_head (bare_np (adj_head \"A\" \"N\")) \"V_intrans\")"}
+{"words": ["Mary", "saw", "a", "cat", "with", "a", "hat"], "tree": "(subj_head \"NP\" (head_comp \"V_trans\" (head_mod (spec_head \"D\" \"N\") (head_comp \"P_n\" (spec_head \"D\" \"N\")))))"}
+{"words": ["the", "dog", "saw", "John", "in", "the", "park"], "tree": "(subj_head (spec_head \"D\" \"N\") (head_mod (head_comp \"V_trans\" \"NP\") (head_comp \"P_v\" (spec_head \"D\" \"N\"))))"}
+{"words": ["a", "man", "barks"], "tree": "(subj_head (spec_head \"D\" \"N\") \"V_intrans\")"}

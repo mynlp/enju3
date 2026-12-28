@@ -1,0 +1,24 @@
+[package]
+name = "enju-py"
+description = "Python bindings of the parser (module enju_parser)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "enju_parser"
+crate-type = ["cdylib"]
+
+[dependencies]
+enju-output = { path = "../enju-output" }
+hpsg-grammar = { path = "../hpsg-grammar" }
+hpsg-parser = { path = "../hpsg-parser" }
+tfs-core = { path = "../tfs-core" }
+tfs-text = { path = "../tfs-text" }
+pyo3 = { version = "0.25", features = ["extension-module", "abi3-py312"] }
+
+[build-dependencies]
+pyo3-build-config = "0.25"
